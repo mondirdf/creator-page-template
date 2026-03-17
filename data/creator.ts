@@ -3,9 +3,27 @@ export const creator = {
   username: '@el_dim',
   bio: 'Explaining science and history through powerful stories.',
   avatar: '/eldim.svg',
-  youtube: 'https://youtube.com/@el_dim',
-  instagram: 'https://instagram.com/eldim_1',
-  tiktok: 'https://tiktok.com/@thedim111',
+  socials: [
+    {
+      name: 'YouTube',
+      url: 'https://youtube.com/@el_dim',
+      icon: 'youtube'
+    },
+    {
+      name: 'Instagram',
+      url: 'https://instagram.com/eldim_1',
+      icon: 'instagram'
+    },
+    {
+      name: 'TikTok',
+      url: 'https://tiktok.com/@thedim111',
+      icon: 'tiktok'
+    }
+  ],
   subscribers: '39.6K',
   category: 'Science & History Storyteller'
 };
+
+export function getSocialUrl(icon: string) {
+  return creator.socials.find((social) => social.icon === icon)?.url ?? '';
+}

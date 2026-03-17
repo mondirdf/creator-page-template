@@ -1,14 +1,15 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Instagram, Music2, Youtube } from 'lucide-react';
+import { Instagram, Music2, Twitter, Youtube } from 'lucide-react';
 import { creator } from '@/data/creator';
 
-const links = [
-  { name: 'YouTube', icon: Youtube, href: creator.youtube },
-  { name: 'Instagram', icon: Instagram, href: creator.instagram },
-  { name: 'TikTok', icon: Music2, href: creator.tiktok }
-];
+const iconMap = {
+  youtube: Youtube,
+  instagram: Instagram,
+  tiktok: Music2,
+  twitter: Twitter
+};
 
 export default function SocialSection() {
   return (
@@ -24,12 +25,13 @@ export default function SocialSection() {
           Connect
         </motion.h2>
         <div className="mt-10 flex items-center justify-center gap-6 md:gap-8">
-          {links.map((link, index) => {
-            const Icon = link.icon;
+          {creator.socials.map((social, index) => {
+            const Icon = iconMap[social.icon as keyof typeof iconMap] ?? Twitter;
+
             return (
               <motion.a
-                key={link.name}
-                href={link.href}
+                key={social.name}
+                href={social.url}
                 target="_blank"
                 rel="noreferrer"
                 initial={{ opacity: 0, y: 20 }}
@@ -38,7 +40,7 @@ export default function SocialSection() {
                 transition={{ delay: index * 0.08 }}
                 whileHover={{ scale: 1.08 }}
                 className="rounded-full border border-[#1A1A1A] p-4 text-[#BFBFBF] transition hover:border-white hover:text-white md:p-5"
-                aria-label={link.name}
+                aria-label={social.name}
               >
                 <Icon size={30} />
               </motion.a>
