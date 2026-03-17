@@ -1,41 +1,30 @@
-# How to Create a New Creator Page
+# How to Customize Social Links
 
-To create a new creator page, you only need to edit **one file**.
+## 1) How to add a new social platform
 
-## 1) Open `data/creator.ts`
+Open `data/creator.ts` and add a new item inside the `socials` array.
 
-Update the creator information inside the exported object.
+```ts
+socials: [
+  {
+    name: 'Twitter',
+    url: 'https://twitter.com/...',
+    icon: 'twitter'
+  }
+]
+```
 
-## 2) Change these fields
+## 2) How to remove a platform
 
-- `name`
-- `bio`
-- `avatar`
+Simply delete that platform object from the `socials` array in `data/creator.ts`.
+
+## 3) Available icons
+
 - `youtube`
 - `instagram`
 - `tiktok`
+- `twitter`
 
-## 3) Replace the image in `/public`
+## 4) Important note
 
-Add your new avatar image file in the `public` folder.
-
-Then set `avatar` in `data/creator.ts` to match that filename (example: `/new.png`).
-
-## 4) Deploy to Vercel
-
-Push your changes and deploy as usual on Vercel.
-
----
-
-## Example
-
-```ts
-export const creator = {
-  name: 'New Creator',
-  bio: 'Short description',
-  avatar: '/new.png',
-  youtube: '...',
-  instagram: '...',
-  tiktok: '...'
-};
-```
+Do not edit components. Only edit `data/creator.ts`.

@@ -4,7 +4,7 @@ import { Instagram, Mail, Youtube } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
-import { creator } from '@/data/creator';
+import { creator, getSocialUrl } from '@/data/creator';
 
 type YouTubeData = {
   subscriberCount: string;
@@ -25,13 +25,13 @@ const defaultData: YouTubeData = {
   latestVideoId: 'DWcJFNfaw9c',
   latestVideoTitle: `Latest upload from ${creator.name}`,
   latestVideoThumbnail: 'https://i.ytimg.com/vi/DWcJFNfaw9c/maxresdefault.jpg',
-  channelUrl: creator.youtube
+  channelUrl: getSocialUrl('youtube')
 };
 
 const socialLinks: SocialLink[] = [
-  { label: 'Watch on YouTube', href: creator.youtube, icon: 'youtube' },
-  { label: 'Instagram', href: creator.instagram, icon: 'instagram' },
-  { label: 'TikTok', href: creator.tiktok, icon: 'tiktok' },
+  { label: 'Watch on YouTube', href: getSocialUrl('youtube'), icon: 'youtube' },
+  { label: 'Instagram', href: getSocialUrl('instagram'), icon: 'instagram' },
+  { label: 'TikTok', href: getSocialUrl('tiktok'), icon: 'tiktok' },
   { label: 'Discord', href: 'https://discord.gg/EyGmfqBP7d', icon: 'discord' },
   { label: 'Kick', href: 'https://kick.com/ramzi-zrt', icon: 'kick' },
   { label: 'Email', href: 'mailto:ramzizaratpro@gmail.com', icon: 'email' }

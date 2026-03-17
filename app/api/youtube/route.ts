@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { creator } from '@/data/creator';
+import { creator, getSocialUrl } from '@/data/creator';
 
 type YouTubePayload = {
   subscriberCount: string;
@@ -15,10 +15,10 @@ type ScrapedLatestVideo = {
   latestVideoThumbnail: string;
 };
 
-const FALLBACK_CHANNEL_URL = creator.youtube;
+const FALLBACK_CHANNEL_URL = getSocialUrl('youtube');
 const DEFAULT_CHANNEL_ID = process.env.YOUTUBE_CHANNEL_ID || '';
 const getChannelUrl = (channelId: string) => `https://www.youtube.com/channel/${channelId}`;
-const CHANNEL_URL = creator.youtube;
+const CHANNEL_URL = getSocialUrl('youtube');
 
 const FALLBACK: YouTubePayload = {
   subscriberCount: '--',
@@ -250,7 +250,7 @@ export async function GET() {
   const channelId = process.env.YOUTUBE_CHANNEL_ID || DEFAULT_CHANNEL_ID;
 
   if (!apiKey) {
-    const payload: YouTubePayload = { ...FALLBACK, channelUrl: creator.youtube };
+    const payload: YouTubePayload = { ...FALLBACK, channelUrl: getSocialUrl('youtube') };
     let hasRealData = false;
 
     const [subscriberResult, latestVideoResult] = await Promise.allSettled([
@@ -309,7 +309,7 @@ export async function GET() {
         video.snippet?.thumbnails?.high?.url ||
         video.snippet?.thumbnails?.medium?.url ||
         FALLBACK.latestVideoThumbnail,
-      channelUrl: creator.youtube
+      channelUrl: getSocialUrl('youtube')
     };
 
     return NextResponse.json({ ...data, source: 'youtube-api' });
