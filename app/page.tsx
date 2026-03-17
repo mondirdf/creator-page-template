@@ -4,6 +4,7 @@ import { Instagram, Mail, Youtube } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
+import { creator } from '@/data/creator';
 
 type YouTubeData = {
   subscriberCount: string;
@@ -20,17 +21,17 @@ type SocialLink = {
 };
 
 const defaultData: YouTubeData = {
-  subscriberCount: '39.7 k',
+  subscriberCount: creator.subscribers,
   latestVideoId: 'DWcJFNfaw9c',
-  latestVideoTitle: 'Latest upload from Ramzi ZRT',
+  latestVideoTitle: `Latest upload from ${creator.name}`,
   latestVideoThumbnail: 'https://i.ytimg.com/vi/DWcJFNfaw9c/maxresdefault.jpg',
-  channelUrl: 'https://www.youtube.com/channel/UCKz8ISvm1sH1iNyo2DPzQoA'
+  channelUrl: creator.youtube
 };
 
 const socialLinks: SocialLink[] = [
-  { label: 'Watch on YouTube', href: 'https://www.youtube.com/channel/UCKz8ISvm1sH1iNyo2DPzQoA', icon: 'youtube' },
-  { label: 'Instagram', href: 'https://www.instagram.com/ramzi.zrt/', icon: 'instagram' },
-  { label: 'TikTok', href: 'https://www.tiktok.com/@ramzizrt', icon: 'tiktok' },
+  { label: 'Watch on YouTube', href: creator.youtube, icon: 'youtube' },
+  { label: 'Instagram', href: creator.instagram, icon: 'instagram' },
+  { label: 'TikTok', href: creator.tiktok, icon: 'tiktok' },
   { label: 'Discord', href: 'https://discord.gg/EyGmfqBP7d', icon: 'discord' },
   { label: 'Kick', href: 'https://kick.com/ramzi-zrt', icon: 'kick' },
   { label: 'Email', href: 'mailto:ramzizaratpro@gmail.com', icon: 'email' }
@@ -113,7 +114,7 @@ export default function Home() {
         const response = await fetch('/api/youtube');
         if (!response.ok) return;
         const payload = (await response.json()) as YouTubeData;
-        setYoutubeData({ ...payload, subscriberCount: '39.7 k' });
+        setYoutubeData({ ...payload, subscriberCount: creator.subscribers });
       } catch {
         // fallback remains visible
       }
@@ -170,18 +171,18 @@ export default function Home() {
           <div className="mx-auto h-[118px] w-[118px] rounded-full border border-white/20 p-[6px] [animation:ringPulse_3s_ease-in-out_infinite]">
             <div className="relative h-full w-full rounded-full border border-white/15 p-[4px] shadow-[0_0_28px_rgba(255,255,255,0.2)]">
               <Image
-                src="/ramzi-logo.svg"
-                alt="Ramzi ZRT profile"
+                src={creator.avatar}
+                alt={`${creator.name} profile`}
                 fill
                 sizes="108px"
                 className="rounded-full object-cover"
               />
             </div>
           </div>
-          <h1 className="heading-font mt-5 text-5xl uppercase leading-none">RAMZI ZRT</h1>
-          <p className="mt-2 text-sm uppercase tracking-[0.18em] text-[#BFBFBF]">Content Creator</p>
+          <h1 className="heading-font mt-5 text-5xl uppercase leading-none">{creator.name}</h1>
+          <p className="mt-2 text-sm uppercase tracking-[0.18em] text-[#BFBFBF]">{creator.category}</p>
           <p className="mt-4 text-sm leading-relaxed text-[#BFBFBF]">
-            Creating cinematic YouTube videos, challenges and real-life stories.
+            {creator.bio}
           </p>
           <div className="mx-auto mt-5 w-fit rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm shadow-[0_0_20px_rgba(255,255,255,0.1)]">
             Subscribers: <span className="font-semibold">{youtubeData.subscriberCount}</span>

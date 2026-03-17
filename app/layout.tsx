@@ -1,28 +1,28 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { creator } from '@/data/creator';
+
+const creatorDescription = `Premium link-in-bio page for ${creator.name} with social links, latest YouTube video, featured content, and subscribe call-to-action.`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ramzi.zrt'),
-  title: 'Ramzi ZRT | Creator Links',
-  description:
-    'Premium link-in-bio page for Ramzi ZRT with social links, latest YouTube video, featured content, and subscribe call-to-action.',
+  metadataBase: new URL('https://example.com'),
+  title: `${creator.name} | Creator Links`,
+  description: creatorDescription,
   openGraph: {
-    title: 'Ramzi ZRT | Creator Links',
-    description:
-      'Premium link-in-bio page for Ramzi ZRT with social links, latest YouTube video, featured content, and subscribe call-to-action.',
-    images: [{ url: '/og-image.svg', width: 1200, height: 630, alt: 'Ramzi ZRT OG Image' }]
+    title: `${creator.name} | Creator Links`,
+    description: creatorDescription,
+    images: [{ url: '/og-image.svg', width: 1200, height: 630, alt: `${creator.name} OG Image` }]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ramzi ZRT | Creator Links',
-    description:
-      'Premium link-in-bio page for Ramzi ZRT with social links, latest YouTube video, featured content, and subscribe call-to-action.',
+    title: `${creator.name} | Creator Links`,
+    description: creatorDescription,
     images: ['/og-image.svg']
   },
   icons: {
-    icon: '/ramzi-logo.svg',
-    shortcut: '/ramzi-logo.svg',
-    apple: '/ramzi-logo.svg'
+    icon: creator.avatar,
+    shortcut: creator.avatar,
+    apple: creator.avatar
   }
 };
 
