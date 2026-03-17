@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { behindTheScenesPhotos, contentStyles, journeyMilestones, popularVideos } from '@/data/siteData';
+import { creator } from '@/data/creator';
 
 export default function CreatorIdentitySections() {
   return (
@@ -28,6 +29,7 @@ export default function CreatorIdentitySections() {
                 transition={{ delay: index * 0.08 }}
                 whileHover={{ y: -6 }}
                 className="group relative overflow-hidden border border-[#1A1A1A]"
+                aria-label={`${creator.name} style: ${item.title}`}
               >
                 <div
                   className="h-72 bg-cover bg-center transition duration-500 group-hover:scale-105"
@@ -70,6 +72,7 @@ export default function CreatorIdentitySections() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ delay: index * 0.08 }}
                 className="group relative overflow-hidden border border-[#1A1A1A]"
+                aria-label={`${creator.name} video: ${video.title}`}
               >
                 <div
                   className="aspect-video bg-cover bg-center transition duration-500 group-hover:scale-105"

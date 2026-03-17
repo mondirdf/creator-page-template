@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { creator } from '@/data/creator';
 
 const navItems = [
   { href: '#home', label: 'Home' },
@@ -41,7 +42,7 @@ export default function Navbar() {
       >
         <div className="section-shell flex h-16 items-center justify-between">
           <a href="#home" className="heading-font text-2xl text-white">
-            RAMZI ZRT
+            {creator.name}
           </a>
 
           <div className="hidden items-center gap-8 text-xs uppercase tracking-[0.22em] text-[#BFBFBF] md:flex">

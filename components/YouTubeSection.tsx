@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { youtubeVideos } from '@/data/siteData';
+import { creator } from '@/data/creator';
 
 export default function YouTubeSection() {
   return (
@@ -31,7 +32,7 @@ export default function YouTubeSection() {
               <div className="relative aspect-video">
                 <iframe
                   src={`https://www.youtube.com/embed/${videoId}`}
-                  title={`YouTube video ${index + 1}`}
+                  title={`${creator.name} YouTube video ${index + 1}`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen

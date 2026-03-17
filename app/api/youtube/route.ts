@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { creator } from '@/data/creator';
 
 type YouTubePayload = {
   subscriberCount: string;
@@ -14,16 +15,17 @@ type ScrapedLatestVideo = {
   latestVideoThumbnail: string;
 };
 
-const CHANNEL_ID = 'UCKz8ISvm1sH1iNyo2DPzQoA';
+const FALLBACK_CHANNEL_URL = creator.youtube;
+const DEFAULT_CHANNEL_ID = process.env.YOUTUBE_CHANNEL_ID || '';
 const getChannelUrl = (channelId: string) => `https://www.youtube.com/channel/${channelId}`;
-const CHANNEL_URL = getChannelUrl(CHANNEL_ID);
+const CHANNEL_URL = creator.youtube;
 
 const FALLBACK: YouTubePayload = {
   subscriberCount: '--',
   latestVideoId: 'DWcJFNfaw9c',
-  latestVideoTitle: 'Latest upload from Ramzi ZRT',
+  latestVideoTitle: `Latest upload from ${creator.name}`,
   latestVideoThumbnail: 'https://i.ytimg.com/vi/DWcJFNfaw9c/maxresdefault.jpg',
-  channelUrl: CHANNEL_URL
+  channelUrl: FALLBACK_CHANNEL_URL
 };
 
 function normalizeSubscriberLabel(raw: string) {
@@ -245,15 +247,15 @@ async function scrapeLatestVideoFromFeed(channelId: string): Promise<ScrapedLate
 
 export async function GET() {
   const apiKey = process.env.YOUTUBE_API_KEY;
-  const channelId = process.env.YOUTUBE_CHANNEL_ID || CHANNEL_ID;
+  const channelId = process.env.YOUTUBE_CHANNEL_ID || DEFAULT_CHANNEL_ID;
 
   if (!apiKey) {
-    const payload: YouTubePayload = { ...FALLBACK, channelUrl: getChannelUrl(channelId) };
+    const payload: YouTubePayload = { ...FALLBACK, channelUrl: creator.youtube };
     let hasRealData = false;
 
     const [subscriberResult, latestVideoResult] = await Promise.allSettled([
       scrapeSubscriberCount(),
-      scrapeLatestVideoFromFeed(channelId)
+      channelId ? scrapeLatestVideoFromFeed(channelId) : Promise.resolve(null)
     ]);
 
     if (subscriberResult.status === 'fulfilled' && subscriberResult.value) {
@@ -307,7 +309,7 @@ export async function GET() {
         video.snippet?.thumbnails?.high?.url ||
         video.snippet?.thumbnails?.medium?.url ||
         FALLBACK.latestVideoThumbnail,
-      channelUrl: getChannelUrl(channelId)
+      channelUrl: creator.youtube
     };
 
     return NextResponse.json({ ...data, source: 'youtube-api' });

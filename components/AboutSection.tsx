@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { creator } from '@/data/creator';
 
 export default function AboutSection() {
   return (
@@ -17,16 +18,16 @@ export default function AboutSection() {
         <div className="relative h-[430px] overflow-hidden border border-[#1A1A1A]">
           <Image
             src="https://images.unsplash.com/photo-1503342452485-86ff0a4c4e36?auto=format&fit=crop&w=900&q=80"
-            alt="Ramzi portrait"
+            alt={`${creator.name} portrait`}
             fill
             className="object-cover grayscale"
           />
         </div>
         <div>
           <p className="section-label">About</p>
-          <h2 className="heading-font text-5xl md:text-6xl">About Ramzi</h2>
+          <h2 className="heading-font text-5xl md:text-6xl">{`About ${creator.name}`}</h2>
           <p className="mt-6 leading-relaxed text-[#BFBFBF]">
-            Ramzi is a creative content creator focused on visual storytelling. He produces
+            {creator.name} is a creative content creator focused on visual storytelling. He produces
             YouTube videos, photography work, and graphic design projects.
           </p>
           <p className="mt-4 leading-relaxed text-[#BFBFBF]">
